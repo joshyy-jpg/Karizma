@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karizma homepage directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a studio presentation board: calm, so the directions do the talking
+   IDEA a pin-up wall of boards, each with its reasoning and references beside it
+   PICTURE the homepage heroes, large
+   COLOUR warm black ground, ivory ink, Karizma red and gold as the only accents
+   TYPE Bodoni Moda for titles, Figtree for notes
+   LAYOUT laptop: intro, then each direction as a wide row of picture and notes; phone: stacked */
+:root{color-scheme:dark;--bg:#120d0c;--panel:#1b1412;--ink:#f1e8da;--mute:#ab9d8c;--red:#b2262a;--gold:#cfa95a;--line:rgba(241,232,218,.14)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,72px)}
+h2{font-size:clamp(32px,3.6vw,48px)}
+h3{font-size:22px}
+.mute{color:var(--mute)}
+header.top{padding:clamp(40px,6vw,80px) 0 clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;border-bottom:1px solid var(--line)}
+header.top p{margin:0;font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1008}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.dir{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--line)}
+.shot{display:block;position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--panel)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.025)}
+.shot span{position:absolute;right:14px;bottom:14px;padding:10px 16px;border-radius:999px;background:rgba(18,13,12,.86);font-weight:600;font-size:14px}
+.num{font:400 15px Figtree;color:var(--gold);margin:0 0 8px}
+.dir .idea{margin:12px 0 18px;font-size:18px}
+.dir h3{margin:22px 0 8px;font-size:19px;color:var(--gold)}
+.dir ul{margin:0;padding-left:18px}
+.dir li{margin:0 0 6px}
+.dir .open{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.cover{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--line)}
+.cover table{width:100%;border-collapse:collapse;font-size:15px;margin-top:18px}
+.cover td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.cover td:first-child{width:44%;padding-right:16px}
+.cover td:last-child{color:var(--mute)}
+.next{padding:clamp(40px,6vw,72px) 0 96px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+.next ol{margin:0;padding-left:20px}
+.next li{margin-bottom:12px}
+.swatch{display:flex;gap:6px;margin-top:14px}
+.swatch i{width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}
+@media(max-width:860px){header.top,.dir,.cover,.next{grid-template-columns:1fr}}
+@media(max-width:600px){.cover td{display:block;width:auto!important;border:0;padding:2px 0}.cover tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Karizma Lounge, three homepage directions</h1>
+      <div class="jump"><a class="btn gold" href="carter.html">Carter 1922</a><a class="btn" href="velvet.html">Velvet Hour</a><a class="btn" href="signal.html">Smoke Signal</a></div>
+    </div>
+    <p class="mute">Each is a complete, working homepage built on the client brief: red and gold, an upscale King Tut feeling, every homepage item and the full reservation flow. They share one content file and one booking engine, so whichever you pick, or if you mix them, the details carry over.</p>
+  </header>
+
+  <section class="dir" aria-labelledby="d1">
+    <a class="shot" href="carter.html"><img src="img/shots/carter.webp" alt="Carter 1922 homepage: a stepped gold doorway frames the lounge with the Karizma name across it"><span>Open Carter 1922</span></a>
+    <div>
+      <p class="num">Direction one</p>
+      <h2 id="d1">Carter 1922</h2>
+      <p class="idea">Art Deco Egyptian revival. The King Tut reference done the way 1920s Paris and New York did it after the tomb was opened: stepped doorways, sunray fans and gold leaf, not costume.</p>
+      <div class="swatch" aria-label="Palette"><i style="background:#0f0908"></i><i style="background:#3a0a0d"></i><i style="background:#7c161b"></i><i style="background:#c9a457"></i><i style="background:#efe5d2"></i></div>
+      <h3>Why it fits</h3>
+      <ul><li>The most literal answer to "upscale King Tut" while staying elegant.</li><li>Bodoni with Futura-era Jost reads as fashion house rather than theme bar.</li><li>Dark oxblood and lacquer keeps the candlelit feel of the room.</li></ul>
+      <h3>Scroll moments</h3>
+      <ul><li>The hero is a stepped tomb doorway that opens to full-bleed footage as you scroll.</li><li>"From four to four": a pinned section where a gold sun crosses an arc from 4 PM to 4 AM and the photos change with it.</li><li>Deco-framed photos drift at different speeds; menu tabs swap the photo beside them.</li></ul>
+      <h3>Borrowed from</h3>
+      <ul class="mute"><li>Royal Mansour: one gold action band and long, quiet imagery.</li><li>Aman: full-bleed photography with a single serif and lots of air.</li><li>Gymkhana: club-like darkness with brass details.</li></ul>
+    </div>
+  </section>
+
+  <section class="dir" aria-labelledby="d2">
+    <a class="shot" href="velvet.html"><img src="img/shots/velvet.webp" alt="Velvet Hour homepage: red club footage with a screen-wide KARIZMA wordmark"><span>Open Velvet Hour</span></a>
+    <div>
+      <p class="num">Direction two</p>
+      <h2 id="d2">Velvet Hour</h2>
+      <p class="idea">Cinematic nightlife. Karizma's late nights, birthdays and bottle service lead, shot like a film's title sequence. Red is the dominant field and gold is kept for prices and buttons.</p>
+      <div class="swatch" aria-label="Palette"><i style="background:#0b0707"></i><i style="background:#22070a"></i><i style="background:#a3141c"></i><i style="background:#d8b46c"></i><i style="background:#f4eee7"></i></div>
+      <h3>Why it fits</h3>
+      <ul><li>Sells the night: the ticker, the weekly line-up and the birthday packages are all visible on the first scroll.</li><li>Very Instagram-native, and strong on a phone.</li><li>The Egyptian note is lighter, carried by event names and the menu.</li></ul>
+      <h3>Scroll moments</h3>
+      <ul><li>A screen-wide wordmark spreads as the footage tightens into a framed card.</li><li>A pinned sideways tour of the rooms: lounge, bar, booths, upstairs, balcony.</li><li>The menu is a line-up of huge category names with a photo that follows the cursor. Events read like a club board.</li></ul>
+      <h3>Borrowed from</h3>
+      <ul class="mute"><li>Sexy Fish, Hakkasan and Tao: moody full-screen video and big type.</li><li>Flavori: pinned and side-scrolling sections.</li><li>Quay House: the sticky reserve button. Altitude: the cursor-led detail.</li></ul>
+    </div>
+  </section>
+
+
+  <section class="dir" aria-labelledby="d4">
+    <a class="shot" href="signal.html"><img src="img/shots/signal.webp" alt="Smoke Signal homepage: the Karizma wordmark filled with footage, lit by a glowing ember with smoke rising"><span>Open Smoke Signal</span></a>
+    <div>
+      <p class="num">Direction three, experimental</p>
+      <h2 id="d4">Smoke Signal</h2>
+      <p class="idea">The site behaves like the hookah session itself. You arrive in a dark room and your cursor is a glowing coal: it lights the photograph around it and throws real smoke. Every section after that is a different object: an index, a clock, a departures board, a stack of gig posters, a wall of photos.</p>
+      <div class="swatch" aria-label="Palette"><i style="background:#0d0505"></i><i style="background:#ff4a1c"></i><i style="background:#e0b25e"></i><i style="background:#efe6d8"></i></div>
+      <h3>Why it fits</h3>
+      <ul><li>Pushes Velvet Hour's attitude further, so it reads as made by a studio, not a template.</li><li>Every effect is also useful: the clock shows today's hours, the board shows the hookah menu, and the posters are the events.</li><li>Red and gold stay, warmed into ember orange and old gold.</li></ul>
+      <h3>Scroll moments</h3>
+      <ul><li>The wordmark is filled with footage of the room, with a cursor ember that lights the room and trails smoke.</li><li>A giant index: hover a section name and it stretches wide while its photo fills the screen behind it.</li><li>A 24-hour dial with the live New York time, open hours, happy hour and music for any day you pick.</li><li>A split-flap board flips through hookah flavors and prices, and the events stack up like posters on a wall.</li><li>A photo wall you can drag in any direction. Headlines stretch wider the faster you scroll.</li></ul>
+      <h3>Borrowed from</h3>
+      <ul class="mute"><li>Experimental studio and Awwwards sites: variable type driven by motion, cursor-led reveals, draggable canvases.</li><li>Airport departure boards and club gig posters, for the menu and events.</li><li>Altitude: the custom cursor as part of the brand.</li></ul>
+    </div>
+  </section>
+
+  <section class="cover" aria-labelledby="cov">
+    <div>
+      <h2 id="cov">Homepage brief, in all three</h2>
+      <table><tbody>
+        <tr><td>Full-screen video hero</td><td>Plays a video once a file is set on the hero; until then it runs a slow cut sequence of stills.</td></tr>
+        <tr><td>Logo and navigation</td><td>Wordmark, menu, events, private events, visit, phone.</td></tr>
+        <tr><td>Reserve, menu, birthday and event buttons</td><td>All in the first screen, plus a sticky reserve bar on phones.</td></tr>
+        <tr><td>Today's hours and location</td><td>Worked out live in New York time, with open or closed status.</td></tr>
+        <tr><td>Offers and upcoming events</td><td>Happy hour, weekly nights and Sunday sessions.</td></tr>
+        <tr><td>Google rating and testimonials</td><td>Real quotes from Time Out and OpenTable; the rating is a sample figure.</td></tr>
+        <tr><td>Instagram gallery</td><td>Linked to @karizmalounge; ready for a live feed.</td></tr>
+        <tr><td>Dress code and age</td><td>21 and over with ID, evening attire, 18% service charge.</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h2>Reservation flow, shared</h2>
+      <table><tbody>
+        <tr><td>Live availability</td><td>Simulated per date and time, with "few left" and fully booked states.</td></tr>
+        <tr><td>Date, time and party size</td><td>Quick-book bar on the page, then the full flow.</td></tr>
+        <tr><td>Indoor, outdoor, booth, VIP</td><td>Main lounge, upper floor, balcony, booth and VIP, sized to the party.</td></tr>
+        <tr><td>Specific table request</td><td>Two-floor plan; taken and unsuitable tables are dimmed.</td></tr>
+        <tr><td>Card holds and deposits</td><td>VIP deposit, package deposit, and card hold for six or more or weekend booths.</td></tr>
+        <tr><td>Text and email confirmations</td><td>Toggles for each, plus day-before and two-hour reminders.</td></tr>
+        <tr><td>Birthday and anniversary notes</td><td>Occasion chips and a note for the host.</td></tr>
+        <tr><td>Cancellation and no-show</td><td>24-hour policy, agreement required before booking.</td></tr>
+        <tr><td>Large parties and waitlist</td><td>Over ten goes to the events inquiry; full slots offer the waitlist.</td></tr>
+        <tr><td>Celebration upsells</td><td>Three packages, also bookable from the page.</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <section class="next" aria-labelledby="nx">
+    <div><h2 id="nx">Before launch</h2><p class="mute">Placeholders are marked in each page's footer. Photos are Unsplash stand-ins until the shoot.</p></div>
+    <ol>
+      <li>Hero video and venue photos from Karizma. Each page takes a video file directly.</li>
+      <li>Confirm prices, cocktail names, the weekly events and the three packages.</li>
+      <li>Choose a booking platform that supports deposits and waitlists, such as SevenRooms, Tock or OpenTable, and connect the flow to it.</li>
+      <li>Connect the Google rating and reviews, and a live Instagram feed.</li>
+      <li>Confirm dress code, balcony availability and the cancellation fee.</li>
+    </ol>
+  </section>
+</div>
+</body>
+</html>

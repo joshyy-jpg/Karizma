@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karizma · Carter 1922</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/reserve.css">
+<style>
+/* VOICE occasion, hushed and gilded: a Midtown lounge dressed like the 1922 opening of Tutankhamun's tomb
+   IDEA Art Deco Egyptian revival: the stepped portal, the sunray fan, the gold-leaf menu card of a 1920s supper club
+   PICTURE a stepped tomb doorway that opens to full-bleed footage of the lounge as you scroll; a sun disc that crosses the night from 4 PM to 4 AM
+   COLOUR lacquer black ground, oxblood and carnelian fields, gold leaf hairlines, ivory ink
+   TYPE Bodoni Moda for display (fashion-house contrast), Jost for text (Futura's 1927 geometry)
+   LAYOUT laptop: centred portal hero, then alternating editorial bands; phone: portal widens, timeline unpins into a list */
+:root{color-scheme:dark;--lac:#0f0908;--ox:#3a0a0d;--car:#7c161b;--gold:#c9a457;--gold2:#e7d29b;--ivory:#efe5d2;--mute:#b4a387;--line:rgba(201,164,87,.32);--d:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--b:Jost,"Futura","Century Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--lac);color:var(--ivory);font:300 17px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
+.band{padding-block:clamp(72px,10vw,140px)}
+h2,h3{font-family:var(--d);font-weight:400;letter-spacing:-.015em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,64px)}
+h3{font-size:clamp(24px,2.4vw,30px)}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:34em;color:var(--ivory)}
+.mute{color:var(--mute)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:1px solid var(--gold);color:var(--ivory);background:transparent;font:500 15px/1 var(--b);letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:rgba(201,164,87,.14)}
+.btn.gold{background:var(--gold);color:#1a0d08}
+.btn.gold:hover{background:var(--gold2)}
+.btn.big{min-height:60px;padding:0 36px;font-size:16px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:18px max(5vw,16px);transition:background .4s,padding .4s}
+.is-scrolled .nav{background:rgba(15,9,8,.92);backdrop-filter:blur(6px);padding-block:12px;border-bottom:1px solid var(--line)}
+.mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:500 22px/1 var(--d);letter-spacing:.32em;color:var(--gold2);padding-left:.32em}
+.mark svg{width:26px;height:26px;flex:none}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--ivory);opacity:.86;padding:8px 0}
+.nav ul a:hover{opacity:1;color:var(--gold2)}
+.nav .right{display:flex;justify-content:flex-end;align-items:center;gap:20px;font-size:15px}
+.nav .right a.tel{text-decoration:none;opacity:.86;white-space:nowrap}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14px}
+
+/* hero: a stepped doorway that opens */
+.hero{position:relative;height:210vh;background:var(--lac)}
+.hero-stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.film{position:absolute;inset:0;clip-path:var(--portal,inset(0));will-change:clip-path}
+.frame{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.frame.on{opacity:1}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.frame.on img,.frame.off img{animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.12) translate3d(0,0,0)}to{transform:scale(1.02) translate3d(-1.5%,-1%,0)}}
+.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(15,9,8,.05),rgba(15,9,8,.55) 70%),linear-gradient(rgba(15,9,8,.35),rgba(15,9,8,.15) 40%,rgba(15,9,8,.75))}
+.portal-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:calc(1 - var(--p,0)*2.2)}
+.portal-line path{fill:none;stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke}
+.portal-line .fan path{stroke:rgba(201,164,87,.5)}
+.hero-copy{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:120px 20px 150px;opacity:calc(1 - var(--p,0)*2.4);transform:translateY(calc(var(--p,0)*-60px))}
+.hero-copy p.over{margin:0 0 18px;font-size:16px;color:var(--gold2);letter-spacing:.06em}
+.word{margin:0;font:400 clamp(64px,13vw,200px)/.88 var(--d);letter-spacing:.04em;color:var(--ivory);padding-left:.04em}
+.word i{font-style:italic;color:var(--gold2)}
+.hero-copy{text-shadow:0 2px 24px rgba(15,9,8,.8)}
+.hero-copy .sub{margin:22px auto 34px;max-width:30em;font-size:clamp(17px,1.5vw,20px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero-after{position:absolute;inset:auto 0 18vh;text-align:center;padding:0 20px;opacity:clamp(0,calc((var(--p,0) - .55)*3),1)}
+.hero-after p{margin:0 auto;max-width:18em;font:400 clamp(32px,4.4vw,58px)/1.08 var(--d);text-wrap:balance}
+.hero-bar{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px;padding:22px max(5vw,16px);font-size:15px}
+.hero-bar .r{text-align:right}
+.status{display:inline-flex;align-items:center;gap:10px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.status.is-open::before{background:#8fbf7a;box-shadow:0 0 0 4px rgba(143,191,122,.18)}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots span{width:22px;height:1px;background:rgba(239,229,210,.35);transition:background .4s,width .4s}
+.dots span.on{background:var(--gold2);width:44px}
+
+/* info band */
+.info{background:var(--ox);border-block:1px solid var(--line)}
+.info .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.info .cell{padding:34px 28px;border-left:1px solid var(--line)}
+.info .cell:first-child{border-left:0;padding-left:0}
+.info h3{font-size:22px;margin-bottom:10px;color:var(--gold2)}
+.info p{margin:0 0 4px}
+.info a{text-decoration:none}
+.info a:hover{color:var(--gold2)}
+.info .wrap.quick{display:block;border-top:1px solid var(--line);--qb-line:var(--line);--qb-accent:var(--gold);--qb-accent-ink:#1a0d08}
+.quick .qb-f:first-child{padding-left:0}
+
+/* house */
+.house .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.house h2 em{font-style:italic;color:var(--gold2)}
+.house .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.house .facts div{padding:18px 0;border-bottom:1px solid var(--line)}
+.house .facts b{display:block;font:400 28px/1 var(--d);color:var(--gold2);margin-bottom:6px}
+.house .facts span{font-size:15px;color:var(--mute)}
+.pair{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:end}
+.deco{position:relative;padding:10px;border:1px solid var(--line)}
+.deco::before{content:"";position:absolute;inset:4px;border:1px solid rgba(201,164,87,.18);pointer-events:none}
+.deco img{width:100%;aspect-ratio:var(--ar,3/4);object-fit:cover;clip-path:polygon(0 18px,18px 18px,18px 0,calc(100% - 18px) 0,calc(100% - 18px) 18px,100% 18px,100% 100%,0 100%)}
+.pair .deco:nth-child(2){transform:translateY(calc((var(--p,.5) - .5)*-120px))}
+.pair .deco:nth-child(1){transform:translateY(calc((var(--p,.5) - .5)*40px))}
+[data-reveal]{transition:opacity 1.2s ease,clip-path 1.4s cubic-bezier(.2,.7,.2,1)}
+.js [data-reveal]:not(.in){opacity:0;clip-path:inset(12% 0 0 0)}
+
+/* four to four */
+.night{position:relative;height:420vh;background:linear-gradient(var(--lac),#160a09 30%,#0a0505)}
+.night-stick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);overflow:hidden}
+.night-vis{position:relative}
+.night-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;transform:scale(1.04)}
+.night-vis img.on{opacity:1}
+.night-vis::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#0f0908)}
+.night-copy{display:grid;grid-template-rows:auto 1fr auto;padding:110px max(5vw,16px) 48px clamp(24px,4vw,64px)}
+.arc{width:100%;height:auto;overflow:visible}
+.arc .track{fill:none;stroke:var(--line);stroke-width:1}
+.arc .done{fill:none;stroke:var(--gold);stroke-width:1.5}
+.arc .ray{stroke:rgba(201,164,87,.35);stroke-width:1}
+.arc text{fill:var(--mute);font:400 13px var(--b);text-anchor:middle}
+.arc .sun circle{fill:var(--gold)}
+.arc .sun .halo{fill:rgba(201,164,87,.16)}
+.chapters{position:relative;align-self:center}
+.chap{position:absolute;inset:auto 0;top:50%;transform:translateY(-40%);opacity:0;transition:opacity .6s,transform .8s}
+.chap.on{opacity:1;transform:translateY(-50%)}
+.chap .t{font:400 clamp(52px,6vw,88px)/1 var(--d);color:var(--gold2);margin:0 0 10px}
+.chap h3{font-size:clamp(28px,3vw,40px);margin-bottom:14px}
+.chap p{margin:0;max-width:28em}
+.night-progress{display:flex;gap:6px}
+.night-progress span{flex:1;height:2px;background:var(--line)}
+.night-progress span.on{background:var(--gold)}
+
+/* menu */
+.menu{background:var(--ox)}
+.menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.menu-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}
+[data-menu-tabs]{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin-bottom:28px}
+[data-menu-tabs] button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mute);font:400 clamp(20px,2vw,26px)/1 var(--d);padding:14px 18px 14px 0;margin-right:18px;cursor:pointer}
+[data-menu-tabs] button[aria-selected=true]{color:var(--ivory);border-color:var(--gold)}
+.menu-note{margin:0 0 20px;color:var(--mute)}
+.menu-list{list-style:none;margin:0;padding:0}
+.menu-list li{padding:16px 0;border-bottom:1px solid rgba(201,164,87,.16)}
+.mi-top{display:flex;align-items:baseline;gap:12px}
+.mi-n{font:400 22px/1.2 var(--d)}
+.mi-dots{flex:1;border-bottom:1px dotted rgba(201,164,87,.5);transform:translateY(-5px)}
+.mi-p{color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mi-d{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.menu-photo{position:sticky;top:110px}
+.menu-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.menu-photo img.swap{animation:fadein .7s ease}
+@keyframes fadein{from{opacity:.2}to{opacity:1}}
+
+/* events */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:44px}
+.ticket{position:relative;padding:28px 24px 26px;background:linear-gradient(160deg,#1c100e,#140b0a);border:1px solid var(--line);clip-path:polygon(14px 0,calc(100% - 14px) 0,calc(100% - 14px) 14px,100% 14px,100% calc(100% - 14px),calc(100% - 14px) calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,14px calc(100% - 14px),0 calc(100% - 14px),0 14px,14px 14px)}
+.ticket .day{font:400 34px/1 var(--d);color:var(--gold2)}
+.ticket .time{display:block;margin:6px 0 18px;font-size:14px;color:var(--mute);white-space:nowrap}
+.ticket h3{font-size:22px;margin-bottom:8px}
+.ticket p{margin:0;font-size:15px;color:var(--mute)}
+.ticket .tag{position:absolute;top:24px;right:22px;font-size:12px;color:var(--gold)}
+.offer{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding:28px 32px;background:var(--car);}
+.offer b{font:400 clamp(40px,5vw,64px)/1 var(--d);color:var(--gold2)}
+.offer p{margin:0;font-size:18px}
+
+/* celebrate */
+.celebrate{background:url(img/hookah-bokeh.webp) center/cover fixed;position:relative}
+.celebrate::before{content:"";position:absolute;inset:0;background:rgba(15,9,8,.86)}
+.celebrate .wrap{position:relative}
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border:1px solid var(--line)}
+.pkg{display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;padding:34px 30px;border-left:1px solid var(--line)}
+.pkg:first-child{border-left:0}
+.pkg .price{font:400 40px/1 var(--d);color:var(--gold2)}
+.pkg .price small{font:300 14px var(--b);color:var(--mute);margin-left:6px}
+.pkg p{margin:0;color:var(--mute)}
+.pkg .btn{justify-self:start;margin-top:12px}
+
+/* words */
+.words .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,96px);align-items:center}
+.press{margin:0;font:400 clamp(40px,5.4vw,76px)/1.04 var(--d);text-wrap:balance}
+.press::before{content:"“";color:var(--gold)}
+.press::after{content:"”";color:var(--gold)}
+.press-by{margin:20px 0 0;color:var(--gold2)}
+.guest{margin:0 0 26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.guest p{margin:0 0 8px;font:italic 400 22px/1.35 var(--d)}
+.guest span{font-size:14px;color:var(--mute)}
+.gbadge{display:flex;align-items:center;gap:16px}
+.gbadge b{font:400 54px/1 var(--d);color:var(--gold2)}
+.stars{color:var(--gold);letter-spacing:3px;font-size:18px}
+.gbadge small{display:block;color:var(--mute);font-size:13px}
+
+/* instagram */
+.ig-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.ig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ig a{position:relative;display:block;overflow:hidden;aspect-ratio:1}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9)}
+.ig a:hover img{transform:scale(1.06);filter:saturate(1.1)}
+
+/* visit */
+.visit{background:var(--ox);border-top:1px solid var(--line)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr);gap:clamp(24px,4vw,56px)}
+.hours{list-style:none;margin:16px 0 0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(201,164,87,.16);font-size:16px}
+.hours li span:last-child{white-space:nowrap}
+.hours li.is-today{color:var(--gold2)}
+.hours li.is-today span:first-child::after{content:"  today";font-size:13px;color:var(--mute)}
+.visit h3{font-size:26px;color:var(--gold2)}
+.visit p{margin:12px 0 0}
+.policy{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.policy p{font-size:15px;color:var(--mute)}
+.policy b{color:var(--ivory);font-weight:500}
+.map{width:100%;height:auto;background:#170c0b;border:1px solid var(--line)}
+.map .st{stroke:rgba(239,229,210,.12);stroke-width:14}
+.map .av{stroke:rgba(239,229,210,.16);stroke-width:18}
+.map text{fill:var(--mute);font:400 12px var(--b)}
+.map .pin circle{fill:var(--gold)}
+.map .pin .ring{fill:none;stroke:var(--gold);opacity:.5}
+
+/* footer */
+.foot{padding:72px 0 120px;border-top:1px solid var(--line);text-align:center}
+.foot .big{font:400 clamp(64px,14vw,210px)/.9 var(--d);letter-spacing:.06em;color:var(--gold2);margin:0;padding-left:.06em}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;margin:28px 0;font-size:15px}
+.foot nav a{text-decoration:none}
+.foot .sample{max-width:52em;margin:24px auto 0;font-size:13px;color:var(--mute)}
+.mobile-cta{display:none}
+
+@media(max-width:980px){
+  .nav{grid-template-columns:1fr auto}
+  .nav ul{display:none}
+  .nav .right a.tel{display:none}
+  .info .wrap{grid-template-columns:1fr}
+  .info .cell{border-left:0;border-top:1px solid var(--line);padding:24px 0}
+  .info .cell:first-child{border-top:0}
+  .house .wrap,.menu-grid,.words .wrap{grid-template-columns:1fr}
+  .menu-photo{position:static;order:-1}
+  .menu-photo img{aspect-ratio:16/10}
+  .night{height:auto}
+  .night-stick{position:static;height:auto;grid-template-columns:1fr}
+  .night-vis{display:none}
+  .night-copy{padding:72px max(5vw,16px)}
+  .chapters{display:grid;gap:44px;margin-top:32px}
+  .chap{position:static;opacity:1;transform:none}
+  .chap::before{content:"";display:block;aspect-ratio:16/9;background:var(--img) center/cover;margin-bottom:20px}
+  .night-progress{display:none}
+  .pkgs{grid-template-columns:1fr}
+  .pkg{border-left:0;border-top:1px solid var(--line)}
+  .pkg:first-child{border-top:0}
+  .visit .wrap{grid-template-columns:1fr 1fr}
+  .visit .mapcell{grid-column:1/-1}
+  .celebrate{background-attachment:scroll}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .hero{height:170vh}
+  .hero-bar{grid-template-columns:1fr;gap:6px;text-align:center;bottom:56px}
+  .hero-bar .r{text-align:center}
+  .dots{display:none}
+  .ctas .btn{width:100%}
+  .pair{grid-template-columns:1fr 1fr}
+  .offer{grid-template-columns:1fr;gap:12px}
+  .ig{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ig a:nth-child(n+7){display:none}
+  .visit .wrap{grid-template-columns:1fr}
+  .mobile-cta{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:40;border-top:1px solid var(--line);background:rgba(15,9,8,.96)}
+  .mobile-cta a,.mobile-cta button{min-height:56px;display:grid;place-items:center;font:500 15px var(--b);text-decoration:none;color:var(--ivory);background:none;border:0}
+  .mobile-cta button{background:var(--gold);color:#1a0d08}
+}
+@media(prefers-reduced-motion:reduce){.frame img{animation:none!important}.hero{height:auto}.hero-stick{position:relative}.film{clip-path:none!important}.hero-after{display:none}.night{height:auto}.night-stick{position:static;height:auto}}
+.kzr{--r-bg:#130b0a;--r-panel:#1d110f;--r-ink:#efe5d2;--r-mute:#b4a387;--r-line:rgba(201,164,87,.26);--r-accent:#c9a457;--r-accent-ink:#1a0d08;--r-display:"Bodoni Moda",Georgia,serif;--r-body:Jost,system-ui,sans-serif;--r-radius:0}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="mark" href="#top" aria-label="Karizma Lounge, home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="1" width="16" height="24" rx="8" fill="none" stroke="#c9a457"/><path d="M8 19h10M13 6v10M9 10l4-4 4 4" fill="none" stroke="#c9a457"/></svg>Karizma</a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#nights">Events</a></li><li><a href="#celebrate">Private events</a></li><li><a href="#visit">Visit</a></li></ul>
+  <div class="right"><a class="tel" href="tel:+12126059988">(212) 605-9988</a><button class="btn gold" data-reserve>Reserve</button></div>
+</header>
+
+<main id="top">
+<section class="hero" data-progress="pin" id="hero" aria-label="Karizma Lounge">
+  <div class="hero-stick">
+    <div class="film" data-film data-video="" data-step="5600">
+      <div class="frame"><img src="img/hookah-velvet.webp" alt="A brass hookah on a low table against red velvet seating"></div>
+      <div class="frame"><img src="img/mezze-table.webp" alt="Grilled meats, rice and mezze laid across a table"></div>
+      <div class="frame"><img src="img/cocktail-red.webp" alt="A deep red cocktail in a coupe glass"></div>
+      <div class="frame"><img src="img/club-red.webp" alt="Guests dancing under red light"></div>
+      <div class="frame"><img src="img/lantern-gold.webp" alt="A pierced brass lantern glowing gold"></div>
+    </div>
+    <svg class="portal-line" id="portalLine" aria-hidden="true"><path id="portalPath"/><g class="fan" id="fan"></g></svg>
+    <div class="hero-copy">
+      <div>
+        <p class="over">Hookah lounge and Mediterranean kitchen, Midtown East</p>
+        <h1 class="word">Kar<i>i</i>zma</h1>
+        <p class="sub">Two candlelit floors on East 51st Street, open until four in the morning, seven nights a week.</p>
+        <div class="ctas">
+          <button class="btn gold big" data-reserve>Reserve a table</button>
+          <a class="btn big" href="#menu">View the menu</a>
+          <button class="btn big" data-reserve="event">Book a birthday or private event</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-after"><p>Velvet, brass and slow smoke, a few steps from Third Avenue.</p></div>
+    <div class="hero-bar">
+      <span><span class="status" data-kz="status">Open tonight</span></span>
+      <div class="dots" aria-hidden="true"><span data-film-dot class="on"></span><span data-film-dot></span><span data-film-dot></span><span data-film-dot></span><span data-film-dot></span></div>
+      <span class="r">244 East 51st Street, New York</span>
+    </div>
+  </div>
+</section>
+
+<section class="info" aria-label="Tonight at Karizma">
+  <div class="wrap">
+    <div class="cell"><h3>Tonight</h3><p><span data-kz="dayname">Today</span>, <span data-kz="today">4 PM – 4 AM</span></p><p class="mute">Happy hour 4 to 7 PM on weekdays</p></div>
+    <div class="cell"><h3>Find us</h3><p>244 East 51st Street</p><p class="mute">Between Second and Third Avenue</p><p><a href="https://maps.google.com/?q=244+E+51st+St,+New+York,+NY+10022">Directions</a></p></div>
+    <div class="cell"><h3>Call or message</h3><p><a href="tel:+12126059988">(212) 605-9988</a></p><p><a href="mailto:karizmaloungeny@gmail.com">karizmaloungeny@gmail.com</a></p><p><a href="https://www.instagram.com/karizmalounge/">@karizmalounge</a></p></div>
+  </div>
+  <div class="wrap quick" data-quickbook></div>
+</section>
+
+<section class="band house" aria-labelledby="house-h">
+  <div class="wrap">
+    <div>
+      <h2 id="house-h">A two-floor house of <em>low light</em> and long nights.</h2>
+      <p class="lede" style="margin-top:24px">Mahogany tables, deep couches and painted walls downstairs. A quieter room and a balcony over 51st Street above. Hookah is packed to order and tended until close, and the kitchen sends out mezze and charcoal grill late into the night.</p>
+      <div class="facts">
+        <div><b>2</b><span>floors and a balcony</span></div>
+        <div><b>4 AM</b><span>close, every night</span></div>
+        <div><b>21+</b><span>with photo ID</span></div>
+        <div><b>Midtown</b><span>East 51st Street</span></div>
+      </div>
+    </div>
+    <div class="pair" data-progress>
+      <figure class="deco" style="margin:0;--ar:3/4" data-reveal><img src="img/lantern-wall.webp" alt="A brass wall lantern against patterned wallpaper" loading="lazy"></figure>
+      <figure class="deco" style="margin:0;--ar:2/3" data-reveal><img src="img/hookah-bokeh.webp" alt="Glowing coals on a hookah bowl" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="nights" data-progress="pin" aria-labelledby="night-h">
+  <div class="night-stick">
+    <div class="night-vis" aria-hidden="true">
+      <img class="on" src="img/hookah-bar.webp" alt=""><img src="img/mezze-table.webp" alt=""><img src="img/dj.webp" alt=""><img src="img/martini.webp" alt="">
+    </div>
+    <div class="night-copy">
+      <div>
+        <h2 id="night-h" style="font-size:clamp(32px,3.6vw,48px);margin-bottom:18px">From four to four</h2>
+        <svg class="arc" id="arc" viewBox="0 0 400 150" aria-hidden="true"></svg>
+      </div>
+      <div class="chapters">
+        <article class="chap on" style="--img:url(img/hookah-bar.webp)"><p class="t">4 PM</p><h3>Happy hour</h3><p>Doors open. Selected hookah flavors are $15 until seven on weekdays, with cocktails and beer marked down at the bar.</p></article>
+        <article class="chap" style="--img:url(img/mezze-table.webp)"><p class="t">7 PM</p><h3>Dinner, shared</h3><p>Mezze for the table, then chicken kebab, lamb chops and the Karizma mix off the charcoal grill.</p></article>
+        <article class="chap" style="--img:url(img/dj.webp)"><p class="t">10 PM</p><h3>The music comes up</h3><p>Resident DJs upstairs from Thursday to Saturday, and a live belly dance set on Saturdays.</p></article>
+        <article class="chap" style="--img:url(img/martini.webp)"><p class="t">1 AM</p><h3>Last pours, late plates</h3><p>The room stays full until four. Fresh coals keep coming, and so does dessert.</p></article>
+      </div>
+      <div class="night-progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band menu" id="menu" aria-labelledby="menu-h" data-menu>
+  <div class="wrap">
+    <div class="menu-head"><h2 id="menu-h">The menu</h2><p class="mute" style="margin:0;max-width:30em">Hookah, mezze, the grill, sweets and the bar. An 18% service charge is added to every bill.</p></div>
+    <div class="menu-grid">
+      <div><div data-menu-tabs role="tablist" aria-label="Menu sections"></div><div data-menu-panel role="tabpanel" aria-live="polite"></div></div>
+      <figure class="menu-photo deco" style="margin:0"><img data-menu-img src="img/hookah-velvet.webp" alt="Hookah"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="ev-h">
+  <div class="wrap">
+    <h2 id="ev-h">This week at Karizma</h2>
+    <div class="offer"><b>$15</b><p>Selected hookah flavors, Monday to Friday from 4 to 7 PM.</p><button class="btn gold" data-reserve>Book happy hour</button></div>
+    <div class="events-grid" id="events"></div>
+  </div>
+</section>
+
+<section class="band celebrate" id="celebrate" aria-labelledby="cel-h">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px">
+      <h2 id="cel-h" style="max-width:12em">Birthdays and private nights, arranged for you.</h2>
+      <button class="btn big" data-reserve="event">Plan a private event</button>
+    </div>
+    <div class="pkgs" id="pkgs"></div>
+  </div>
+</section>
+
+<section class="band words" aria-label="What guests and press say">
+  <div class="wrap">
+    <div><p class="press">An elegant, two-story hookah bar.</p><p class="press-by">Time Out New York</p></div>
+    <div>
+      <div class="guest"><p>Awesome hookah lounge. Great music and ambiance.</p><span>OpenTable guest review</span></div>
+      <div class="guest"><p>Drinks was on point, red velvet cake amazing and the hookah was great.</p><span>OpenTable guest review</span></div>
+      <div class="gbadge"><b id="gscore">4.6</b><div><span class="stars" aria-hidden="true">★★★★★</span><small>Google rating, sample figure</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="ig-h">
+  <div class="wrap">
+    <div class="ig-head"><h2 id="ig-h" style="font-size:clamp(30px,3.4vw,44px)">@karizmalounge</h2><a class="btn" href="https://www.instagram.com/karizmalounge/">Follow on Instagram</a></div>
+    <div class="ig" id="ig"></div>
+  </div>
+</section>
+
+<section class="band visit" id="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+    <div><h3 id="visit-h">Hours</h3><ul class="hours" data-kz="hours"></ul></div>
+    <div>
+      <h3>Visit</h3>
+      <p>244 East 51st Street<br>New York, NY 10022<br><span class="mute">Between Second and Third Avenue</span></p>
+      <p><a href="tel:+12126059988">(212) 605-9988</a><br><a href="mailto:karizmaloungeny@gmail.com">karizmaloungeny@gmail.com</a></p>
+      <div class="policy">
+        <p><b>Age.</b> 21 and over, with a valid photo ID.</p>
+        <p><b>Dress code.</b> Upscale evening attire. No athletic wear, slides or caps after 9 PM.</p>
+        <p><b>Service.</b> An 18% service charge is added to every bill.</p>
+      </div>
+    </div>
+    <div class="mapcell">
+      <svg class="map" viewBox="0 0 420 340" role="img" aria-label="Map: Karizma is on East 51st Street between Second and Third Avenue">
+        <line class="st" x1="0" y1="70" x2="420" y2="70"/><line class="st" x1="0" y1="170" x2="420" y2="170"/><line class="st" x1="0" y1="270" x2="420" y2="270"/>
+        <line class="av" x1="60" y1="0" x2="60" y2="340"/><line class="av" x1="220" y1="0" x2="220" y2="340"/><line class="av" x1="380" y1="0" x2="380" y2="340"/>
+        <text x="12" y="62">E 52nd St</text><text x="12" y="162">E 51st St</text><text x="12" y="262">E 50th St</text>
+        <text x="66" y="330">Lexington Ave</text><text x="226" y="330">Third Ave</text><text x="330" y="330">Second Ave</text>
+        <g class="pin"><circle class="ring" cx="300" cy="170" r="20"/><circle cx="300" cy="170" r="7"/></g>
+        <text x="300" y="206" text-anchor="middle" style="fill:#e7d29b;font-size:14px">Karizma, 244</text>
+        <text x="140" y="116" text-anchor="middle">51 St station (6)</text><rect x="134" y="124" width="12" height="12" fill="none" stroke="rgba(239,229,210,.4)"/>
+      </svg>
+      <p style="margin-top:12px"><a class="btn" href="https://maps.google.com/?q=244+E+51st+St,+New+York,+NY+10022">Open in Google Maps</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="big">KARIZMA</p>
+    <nav aria-label="Footer"><a href="#menu">Menu</a><a href="#nights">Events</a><a href="#celebrate">Private events</a><a href="#visit">Hours and location</a><a href="https://www.instagram.com/karizmalounge/">Instagram</a></nav>
+    <p class="mute">244 East 51st Street, New York, NY 10022 · (212) 605-9988</p>
+    <p class="sample" data-kz="sample"></p>
+  </div>
+</footer>
+<div class="mobile-cta"><a href="#menu">Menu</a><button data-reserve>Reserve a table</button></div>
+
+<a href="index.html" style="position:fixed;left:16px;bottom:16px;z-index:45;padding:11px 18px;border-radius:999px;background:#d4ad5c;color:#1a0f08;font:700 13px/1 system-ui,sans-serif;text-decoration:none;border:1px solid #e8c983;box-shadow:0 6px 20px rgba(0,0,0,.35)" class="alldirs">All directions</a>
+<style>@media(max-width:640px){.alldirs{display:none}}</style>
+<script src="shared/data.js"></script>
+<script src="shared/kz.js"></script>
+<script src="shared/reserve.js"></script>
+<script>
+{
+  const KZ = window.KZ, esc = KZ.esc;
+  /* Portal: a stepped doorway that widens to full bleed as the hero scrolls. */
+  const hero = document.getElementById('hero'), film = hero.querySelector('.film');
+  const path = document.getElementById('portalPath'), fan = document.getElementById('fan'), svg = document.getElementById('portalLine');
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => 1 - (1 - t) ** 3;
+  const portal = p => {
+    const W = innerWidth, H = innerHeight, narrow = W < 700;
+    const e = ease(Math.min(1, p * 1.5));
+    const w = lerp(narrow ? 0.78 : 0.38, 1.02, e) * W, h = lerp(narrow ? 0.66 : 0.72, 1.02, e) * H;
+    const cx = W / 2, top = (H - h) / 2 + lerp(narrow ? 20 : 34, 0, e), bot = top + h, s = lerp(narrow ? 16 : 26, 0, e);
+    const L = cx - w / 2, R = cx + w / 2;
+    const pts = [[L, bot], [L, top + 3 * s], [L + s, top + 3 * s], [L + s, top + 2 * s], [L + 2 * s, top + 2 * s], [L + 2 * s, top + s], [L + 3 * s, top + s], [L + 3 * s, top], [R - 3 * s, top], [R - 3 * s, top + s], [R - 2 * s, top + s], [R - 2 * s, top + 2 * s], [R - s, top + 2 * s], [R - s, top + 3 * s], [R, top + 3 * s], [R, bot]];
+    film.style.setProperty('--portal', `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const g = 12;
+    const outer = [[L - g, bot + 2], [L - g, top + 3 * s - g], [L + s - g, top + 3 * s - g], [L + s - g, top + 2 * s - g], [L + 2 * s - g, top + 2 * s - g], [L + 2 * s - g, top + s - g], [L + 3 * s - g, top + s - g], [L + 3 * s - g, top - g], [R - 3 * s + g, top - g], [R - 3 * s + g, top + s - g], [R - 2 * s + g, top + s - g], [R - 2 * s + g, top + 2 * s - g], [R - s + g, top + 2 * s - g], [R - s + g, top + 3 * s - g], [R + g, top + 3 * s - g], [R + g, bot + 2]];
+    path.setAttribute('d', 'M' + outer.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L'));
+    let rays = '';
+    for (let i = 0; i <= 12; i++) { const a = Math.PI + (i / 12) * Math.PI; const r1 = 26, r2 = 26 + (i % 2 ? 22 : 40); rays += `<path d="M${(cx + Math.cos(a) * r1).toFixed(1)} ${(top - g - 6 + Math.sin(a) * r1).toFixed(1)}L${(cx + Math.cos(a) * r2).toFixed(1)} ${(top - g - 6 + Math.sin(a) * r2).toFixed(1)}"/>`; }
+    fan.innerHTML = rays;
+  };
+  if (!KZ.reduce) { hero.addEventListener('kz:progress', e => portal(e.detail)); addEventListener('resize', () => portal(+getComputedStyle(hero).getPropertyValue('--p') || 0)); portal(0); }
+
+  /* Four to four: sun disc across a deco arc, chapters and photos switch with progress. */
+  const arc = document.getElementById('arc'), night = document.getElementById('nights');
+  const chaps = [...night.querySelectorAll('.chap')], pics = [...night.querySelectorAll('.night-vis img')], bars = [...night.querySelectorAll('.night-progress span')];
+  const labels = ['4 PM', '7 PM', '10 PM', '1 AM', '4 AM'];
+  const pt = t => { const a = Math.PI + t * Math.PI; return [200 + Math.cos(a) * 170, 140 + Math.sin(a) * 120]; };
+  const drawArc = p => {
+    const [sx, sy] = pt(p);
+    const d = (a, b) => { let s = ''; for (let i = 0; i <= 40; i++) { const [x, y] = pt(a + (b - a) * i / 40); s += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return s; };
+    let rays = '';
+    for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; rays += `<line class="ray" x1="${(sx + Math.cos(a) * 15).toFixed(1)}" y1="${(sy + Math.sin(a) * 15).toFixed(1)}" x2="${(sx + Math.cos(a) * (i % 2 ? 21 : 27)).toFixed(1)}" y2="${(sy + Math.sin(a) * (i % 2 ? 21 : 27)).toFixed(1)}"/>`; }
+    arc.innerHTML = `<line x1="20" y1="140" x2="380" y2="140" class="track"/><path class="track" d="${d(0, 1)}"/><path class="done" d="${d(0, p)}"/>` +
+      labels.map((l, i) => { const [x, y] = pt(i / 4); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="#c9a457"/><text x="${x.toFixed(1)}" y="${(y - 12).toFixed(1)}">${l}</text>`; }).join('') +
+      `<g class="sun">${rays}<circle class="halo" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="12"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="8"/></g>`;
+  };
+  const onNight = p => {
+    drawArc(Math.min(1, p * 1.05));
+    const i = Math.min(3, Math.floor(p * 4));
+    chaps.forEach((c, k) => c.classList.toggle('on', k === i));
+    pics.forEach((c, k) => c.classList.toggle('on', k === i));
+    bars.forEach((c, k) => c.classList.toggle('on', k <= i));
+  };
+  night.addEventListener('kz:progress', e => onNight(e.detail));
+  drawArc(0);
+
+  KZ.renderMenu(document.querySelector('[data-menu]'));
+
+  document.getElementById('events').innerHTML = KZ.events.slice(1).map(e => `<article class="ticket"><span class="tag">${esc(e.tag)}</span><span class="day">${esc(e.day)}</span><span class="time">${esc(e.time)}</span><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p></article>`).join('');
+  document.getElementById('pkgs').innerHTML = KZ.packages.map(p => `<article class="pkg"><h3>${esc(p.n)}</h3><p class="price">${p.p ? '$' + p.p : 'By inquiry'}<small>${p.p ? esc(p.per) : ''}</small></p><p>${esc(p.d)}</p>${p.p ? `<button class="btn" data-reserve data-pkg="${p.id}">Reserve with this package</button>` : `<button class="btn" data-reserve="event">Start an inquiry</button>`}</article>`).join('');
+  document.getElementById('ig').innerHTML = KZ.gallery.map(g => `<a href="${KZ.info.igUrl}" aria-label="Karizma on Instagram"><img src="img/${g}.webp" alt="" loading="lazy"></a>`).join('');
+}
+</script>
+</body>
+</html>
